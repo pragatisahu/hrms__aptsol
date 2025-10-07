@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+/* Center the login card vertically and horizontally */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 56px); /* Adjust for navbar height */
+    background: linear-gradient(135deg, #f0f4f8, #e0f7fa);
+}
+
+.login-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 30px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+.login-card h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #1e3c72;
+}
+
+.login-card p {
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <div class="login-card">
+        <h2>Login</h2>
+        <p>Access your account to manage requests and employee details.</p>
+        <a href="{% url 'login' %}" class="btn btn-primary btn-login">Login</a>
+    </div>
+</div>
+{% endblock %}

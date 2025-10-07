@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+body {
+    background: #f2f4f7;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.slim-sidebar {
+    width: 70px;
+    height: 100vh;
+    background: #ffffff;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1rem;
+}
+
+.slim-sidebar a {
+    color: #495057;
+    margin: 1rem 0;
+    font-size: 1.5rem;
+    transition: all 0.2s;
+}
+
+.slim-sidebar a:hover {
+    color: #0d6efd;
+    transform: scale(1.2);
+}
+
+/* Main content area */
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+}
+
+/* Table card */
+.table-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+/* Table styling */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #0d6efd;
+    color: white;
+    z-index: 2;
+}
+
+.table tbody tr:hover {
+    background-color: #e9f5ff;
+    transition: background-color 0.2s;
+}
+
+/* Status badges */
+.status-pending {
+    background-color: #ffc107;
+    color: #212529;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.status-approved {
+    background-color: #198754;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+.status-rejected {
+    background-color: #dc3545;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+
+/* Action icons */
+.action-icons i {
+    margin: 0 0.3rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.action-icons i:hover {
+    transform: scale(1.2);
+}
+
+/* Responsive overflow */
+.table-responsive {
+    max-height: 600px;
+    overflow-y: auto;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex">
+
+    {% comment %} <!-- Slim Sidebar -->
+    <div class="slim-sidebar">
+        <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" title="Home"><i class="bi bi-house-door-fill"></i></a>
+        <a href="#" data-bs-toggle="tooltip" data-bs-placement="right" title="Add Request"><i class="bi bi-file-earmark-plus-fill"></i></a>
+        <a href="{% url 'logout' %}" data-bs-toggle="tooltip" data-bs-placement="right" title="Logout"><i class="bi bi-box-arrow-right"></i></a>
+    </div> {% endcomment %}
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="table-card">
+            <h4 class="mb-4">Employee Requests</h4>
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Requirement</th>
+                            <th>Date</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>{{ req.user.username }}</td>
+                            <td>{{ req.requirement }}</td>
+                            <td>{{ req.date }}</td>
+                            <td>{{ req.email }}</td>
+                            <td>{{ req.phone }}</td>
+                            <td>
+                                {% if req.status == "Pending" %}
+                                    <span class="status-pending">Pending</span>
+                                {% elif req.status == "Approved" %}
+                                    <span class="status-approved">Approved</span>
+                                {% else %}
+                                    <span class="status-rejected">Rejected</span>
+                                {% endif %}
+                            </td>
+                            <td class="action-icons">
+                                {% if req.status == "Pending" %}
+                                    <a href="{% url 'approve_request' req.id %}" class="text-success"><i class="fa-solid fa-square-check"></i></a>
+                                    <a href="{% url 'reject_request' req.id %}" class="text-danger"><i class="fa-solid fa-square-xmark"></i></a>
+                                {% else %}
+                                    {{ req.status }}
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">No requests found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// Enable tooltips
+const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+const tooltipList = [...tooltipTriggerList].map(el => new bootstrap.Tooltip(el))
+</script>
+{% endblock %}
